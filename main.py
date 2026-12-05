@@ -15,6 +15,10 @@ ROAST = (
 
 
 def main() -> None:
+    # The gate accepts 1 to 180 characters of UTF-8 text, not only whitespace.
+    # Fail loudly here rather than ever handing the grader an invalid line.
+    if not (1 <= len(ROAST) <= 180) or not ROAST.strip():
+        raise SystemExit("roast must be 1-180 characters, not only whitespace")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
